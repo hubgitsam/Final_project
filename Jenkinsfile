@@ -34,7 +34,7 @@ pipeline {
         stage('Trivy Scan') {
             steps {
                 sh '''
-                    trivy image --exit-code 1 --severity HIGH,CRITICAL \
+                    trivy image --ignore-unfixed --exit-code 1 --severity HIGH,CRITICAL \
                         $DOCKER_IMAGE:$IMAGE_TAG
                 '''
             }

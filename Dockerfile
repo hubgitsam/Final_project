@@ -1,6 +1,11 @@
-
 # Use official Python image
 FROM python:3.12-slim
+
+# Update Debian security packages
+RUN apt-get update \
+    && apt-get upgrade -y \
+    && apt-get clean \
+    && rm -rf /var/lib/apt/lists/*
 
 # Set working directory
 WORKDIR /app
@@ -8,7 +13,7 @@ WORKDIR /app
 # Copy requirements
 COPY app/requirements.txt .
 
-# Install dependencies
+# Install Python dependencies
 RUN pip install --no-cache-dir -r requirements.txt
 
 # Copy application files
