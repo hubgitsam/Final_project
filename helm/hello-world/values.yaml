@@ -1,0 +1,14 @@
+replicaCount: 2
+
+image:
+  repository: shmuel1984/hello-world
+  tag: "v2"
+  pullPolicy: Always
+
+containerPort: 5000
+
+service:
+  type: NodePort
+  port: 80
+  targetPort: 5000
+  nodePort: 30080

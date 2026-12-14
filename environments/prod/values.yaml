@@ -1,0 +1,12 @@
+replicaCount: 3
+
+image:
+  repository: shmuel1984/hello-world
+  tag: "v3"
+  pullPolicy: Always
+
+service:
+  type: NodePort
+  port: 80
+  targetPort: 5000
+  nodePort: 30083

@@ -1,9 +1,16 @@
 pipeline {
     agent any
 
+    parameters {
+        choice(
+            name: 'IMAGE_TAG',
+            choices: ['v2', 'v3', 'v1'],
+            description: 'Docker image tag to build, scan and push'
+        )
+    }
+
     environment {
         DOCKER_IMAGE = 'shmuel1984/hello-world'
-        IMAGE_TAG = 'v2'
     }
 
     stages {
