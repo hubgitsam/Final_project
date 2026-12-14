@@ -1,10 +1,9 @@
-
 pipeline {
     agent any
 
     environment {
         DOCKER_IMAGE = 'shmuel1984/hello-world'
-        IMAGE_TAG = 'v1'
+        IMAGE_TAG = 'v2'
     }
 
     stages {
@@ -34,7 +33,8 @@ pipeline {
         stage('Trivy Scan') {
             steps {
                 sh '''
-                    trivy image --ignore-unfixed --exit-code 1 --severity HIGH,CRITICAL \
+                    trivy image --ignore-unfixed \
+                        --exit-code 1 --severity HIGH,CRITICAL \
                         $DOCKER_IMAGE:$IMAGE_TAG
                 '''
             }
@@ -58,18 +58,5 @@ pipeline {
                 }
             }
         }
-
-        stage('Run Docker Container') {
-            steps {
-                sh '''
-                    docker stop final-project || true
-                    docker rm final-project || true
-                    docker run -d -p 5000:5000 \
-                        --name final-project \
-                        $DOCKER_IMAGE:$IMAGE_TAG
-                '''
-            }
-        }
     }
 }
-
