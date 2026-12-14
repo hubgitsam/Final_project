@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
         - name: hello-world
-          image: shmuel1984/hello-world:v1
+          image: shmuel1984/hello-world:v2
           imagePullPolicy: Always
           ports:
             - name: http
