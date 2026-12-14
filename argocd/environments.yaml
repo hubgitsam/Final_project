@@ -1,0 +1,83 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: hello-world-dev
+  namespace: argocd
+spec:
+  project: default
+  sources:
+    - repoURL: https://github.com/hubgitsam/Final_project.git
+      targetRevision: main
+      path: helm/hello-world
+      helm:
+        releaseName: hello-world
+        valueFiles:
+          - $values/environments/dev/values.yaml
+    - repoURL: https://github.com/hubgitsam/Final_project.git
+      targetRevision: main
+      ref: values
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: final-project-dev
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: hello-world-stage
+  namespace: argocd
+spec:
+  project: default
+  sources:
+    - repoURL: https://github.com/hubgitsam/Final_project.git
+      targetRevision: main
+      path: helm/hello-world
+      helm:
+        releaseName: hello-world
+        valueFiles:
+          - $values/environments/stage/values.yaml
+    - repoURL: https://github.com/hubgitsam/Final_project.git
+      targetRevision: main
+      ref: values
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: final-project-stage
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: hello-world-prod
+  namespace: argocd
+spec:
+  project: default
+  sources:
+    - repoURL: https://github.com/hubgitsam/Final_project.git
+      targetRevision: main
+      path: helm/hello-world
+      helm:
+        releaseName: hello-world
+        valueFiles:
+          - $values/environments/prod/values.yaml
+    - repoURL: https://github.com/hubgitsam/Final_project.git
+      targetRevision: main
+      ref: values
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: final-project-prod
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
